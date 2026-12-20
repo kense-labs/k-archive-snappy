@@ -49,7 +49,7 @@ fn unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64 {
                 return 4;
             }
             let clen = ((tag >> 2) & 7) + 4;
-            let offset = (((tag >> 5) & 7) << 8) | (src[p] as i64);
+            let offset = (((tag >> 5) & 7) << 8) | src[p];
             p += 1;
             if offset == 0 || offset > dst.len {
                 return 3;

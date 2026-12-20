@@ -15,5 +15,22 @@ fn main() {
 
     // Budget cap rejected
     assert(archive_snappy::unpack_chunk(chunk, 4, out) == 2);
+
+    // Invalid varint, extended literal, truncated literal/copy, copy overflow, unsupported kind, length mismatch & diagnostic
+    let bad_v: u8[1] = [0x80];
+    assert(archive_snappy::unpack_chunk(bad_v, 32, out) == 1);
+    let ext_lit: u8[2] = [1, 0xf0];
+    assert(archive_snappy::unpack_chunk(ext_lit, 32, out) == 4);
+    let tr_lit: u8[3] = [5, 4, 97];
+    assert(archive_snappy::unpack_chunk(tr_lit, 32, out) == 4);
+    let tr_cp: u8[2] = [5, 1];
+    assert(archive_snappy::unpack_chunk(tr_cp, 32, out) == 4);
+    let ov_cp: u8[5] = [3, 0, 97, 5, 1];
+    assert(archive_snappy::unpack_chunk(ov_cp, 32, out) == 4);
+    let bad_k: u8[2] = [5, 2];
+    assert(archive_snappy::unpack_chunk(bad_k, 32, out) == 4);
+    let short_out: u8[3] = [5, 0, 97];
+    assert(archive_snappy::unpack_chunk(short_out, 32, out) == 4);
+    assert(archive_snappy::snappy_diagnostic(4) == "truncated_or_length_mismatch");
     print("E2E OK");
 }
