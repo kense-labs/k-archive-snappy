@@ -2,7 +2,7 @@
   "scope": "真实 Snappy 块解压器，支持 varint 声明长度、字面量块 (tag 00) 与 1/2 字节回指复制 (tag 01/10，含重叠 RLE)，拒绝越界回指与超额解压。",
   "domain": "覆盖字面量、重叠回指复制、零偏移/越界偏移、声明长度不符与预算超限共 32 组样本。",
   "mutant": [
-    "if offset == 0 || offset > dst.len {",
-    "if offset == 0 || offset > dst.len + 64 {"
+    "if decl_len > max_out || decl_len > 255 {",
+    "if decl_len > max_out + 64 || decl_len > 255 {"
   ]
 }
