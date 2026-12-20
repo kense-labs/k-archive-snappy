@@ -1,6 +1,6 @@
 package {
     name = "archive_snappy"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0291 K 列存压缩 (数据格式与安全 / 归档与压缩)"

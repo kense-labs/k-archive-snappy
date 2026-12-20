@@ -1,7 +1,7 @@
 namespace archive_snappy;
 
 import std;
-import .internal.core;
+import .internal.archive_snappy_core;
 
 struct SnappyOut {
     data: u8[..255] = "",
@@ -19,7 +19,7 @@ fn snappy_diagnostic(rc: i64) -> const u8[:] {
 fn unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64 {
     out = SnappyOut { .. };
     var p: i64 = 0;
-    let decl_len, ok_v = core::read_varint(src, p);
+    let decl_len, ok_v = archive_snappy_core::read_varint(src, p);
     if !ok_v {
         return 1;
     }

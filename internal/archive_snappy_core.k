@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_snappy_core;
 
 import std;
 
