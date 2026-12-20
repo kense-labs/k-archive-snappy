@@ -1,6 +1,6 @@
 # k-archive-snappy
 
-K0291 · 列存压缩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0291 · 列存压缩 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 真实 Snappy 块解压器，支持 varint 声明长度、字面量块 (tag 00) 与 1/2 字节回指复制 (tag 01/10，含重叠 RLE)，拒绝越界回指与超额解压。
 
@@ -11,7 +11,7 @@ K0291 · 列存压缩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_snappy;`：
 
 ```sh
-k add kense-labs/k-archive-snappy --version "^0.1.0"
+k add kense-labs/k-archive-snappy --version "^0.1.1"
 k lock
 k audit
 ```
