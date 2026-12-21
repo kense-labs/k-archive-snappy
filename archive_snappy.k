@@ -8,7 +8,7 @@ struct SnappyOut {
     size: i64       = 0,
 }
 
-fn snappy_diagnostic(rc: i64) -> const u8[:] {
+inline fn snappy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_varint"; }
     if rc == 2 { return "budget_exceeded"; }
@@ -28,7 +28,7 @@ fn unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64 {
     }
     var dst: u8[>..] = [];
     while p < src.len {
-        let tag = src[p] as i64;
+        let tag = archive_snappy_core::_k_at(src[..], p) as i64;
         p += 1;
         let kind = tag & 3;
         if kind == 0 {
@@ -41,7 +41,7 @@ fn unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64 {
                 return 4;
             }
             for i in lit_len {
-                dst.push(src[p + i]);
+                dst.push(archive_snappy_core::_k_at(src[..], p + i));
             }
             p += lit_len;
         } else if kind == 1 {
@@ -49,7 +49,7 @@ fn unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64 {
                 return 4;
             }
             let clen = ((tag >> 2) & 7) + 4;
-            let offset = (((tag >> 5) & 7) << 8) | src[p];
+            let offset = (((tag >> 5) & 7) << 8) | archive_snappy_core::_k_at(src[..], p);
             p += 1;
             if offset == 0 || offset > dst.len {
                 return 3;
@@ -58,7 +58,7 @@ fn unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64 {
                 return 4;
             }
             for i in clen {
-                let b = dst[dst.len - offset];
+                let b = archive_snappy_core::_k_at(dst[..], dst.len - offset);
                 dst.push(b);
             }
         } else {
