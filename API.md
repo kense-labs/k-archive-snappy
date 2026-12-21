@@ -3,8 +3,12 @@
 建议导入名为 `archive_snappy`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-unpack_chunk(input, options) -> Result
-snappy_diagnostic(error) -> Diagnostic
+unpack_chunk(src: const u8[:], max_out: i64, out: SnappyOut&) -> i64
+pack_chunk(src: const u8[:], out: SnappyOut&) -> i64
+validate_chunk(src: const u8[:], max_out: i64) -> i64
+uncompressed_length(src: const u8[:], out_len: i64&) -> i64
+max_compressed_length(source_len: i64) -> i64
+snappy_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

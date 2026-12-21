@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-真实 Snappy 块解压器，支持 varint 声明长度、字面量块 (tag 00) 与 1/2 字节回指复制 (tag 01/10，含重叠 RLE)，拒绝越界回指与超额解压。
+真实 Snappy 块编解码器，支持 varint 声明长度、字面量块 (tag 00) 与 1 字节回指复制 (tag 01，含重叠 RLE)，提供 `pack_chunk`、`unpack_chunk`、`validate_chunk`、`uncompressed_length` 与 `max_compressed_length`，拒绝越界回指与超额解压。
 
 ## Architecture
 

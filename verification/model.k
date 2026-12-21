@@ -26,4 +26,16 @@ fn main() {
             }
         }
     }
+    var packed = archive_snappy::SnappyOut { .. };
+    var unpacked = archive_snappy::SnappyOut { .. };
+    let sample = "abababababab";
+    let prc = archive_snappy::pack_chunk(sample, packed);
+    var ulen: i64 = 0;
+    let lrc = archive_snappy::uncompressed_length(packed.data[..], ulen);
+    let vrc = archive_snappy::validate_chunk(packed.data[..], 32);
+    let urc = archive_snappy::unpack_chunk(packed.data[..], 32, unpacked);
+    let rt_ok = prc == 0 && lrc == 0 && ulen == 12 && vrc == 0 && urc == 0 &&
+                unpacked.size == 12 && unpacked.data[..] == sample &&
+                archive_snappy::max_compressed_length(12) == 46;
+    law(idx, true, prc == 0 && urc == 0, rt_ok);
 }

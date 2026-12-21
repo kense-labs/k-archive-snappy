@@ -2,6 +2,17 @@
 
 All notable changes to `k-archive-snappy` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `pack_chunk` to compress raw bytes into Snappy literal + copy1 chunks.
+- `validate_chunk` to validate Snappy chunks against an output budget without materializing output.
+- `uncompressed_length` to read the declared varint uncompressed length header.
+- `max_compressed_length` to compute the Snappy compressed-size upper bound.
+
+### Changed
+- Replaced heap `u8[>..]` buffer in `unpack_chunk` with a stack-local fixed buffer.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

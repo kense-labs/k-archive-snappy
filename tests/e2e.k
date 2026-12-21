@@ -32,5 +32,27 @@ fn main() {
     let short_out: u8[3] = [5, 0, 97];
     assert(archive_snappy::unpack_chunk(short_out, 32, out) == 4);
     assert(archive_snappy::snappy_diagnostic(4) == "truncated_or_length_mismatch");
+
+    // uncompressed_length, validate_chunk, max_compressed_length, pack_chunk round-trip
+    var ulen: i64 = 0;
+    assert(archive_snappy::uncompressed_length(chunk, ulen) == 0 && ulen == 7);
+    assert(archive_snappy::uncompressed_length(bad_v, ulen) == 1 && ulen == 0);
+    assert(archive_snappy::validate_chunk(chunk, 32) == 0);
+    assert(archive_snappy::validate_chunk(bad_off, 32) == 3);
+    assert(archive_snappy::validate_chunk(chunk, 4) == 2);
+    assert(archive_snappy::max_compressed_length(12) == 46);
+    assert(archive_snappy::max_compressed_length(-1) == 0);
+
+    var packed = archive_snappy::SnappyOut { .. };
+    let plain = "abababababababab";
+    assert(archive_snappy::pack_chunk(plain, packed) == 0);
+    assert(packed.size > 0 && packed.size < plain.len);
+    assert(archive_snappy::validate_chunk(packed.data[..], 32) == 0);
+    assert(archive_snappy::unpack_chunk(packed.data[..], 32, out) == 0);
+    assert(out.size == plain.len && out.data[..] == plain);
+
+    // Empty round-trip
+    assert(archive_snappy::pack_chunk("", packed) == 0 && packed.size == 1);
+    assert(archive_snappy::unpack_chunk(packed.data[..], 32, out) == 0 && out.size == 0);
     print("E2E OK");
 }
